@@ -1,0 +1,87 @@
+{
+  "theme": "dark",
+  "archetype": "5 (Jewel & Luxury) mixed with 4 (Swiss/SaaS Adobe-style)",
+  "colors": {
+    "background_dark": "#0A0F1C",
+    "background_light": "#FFFFFF",
+    "primary": "#8B5CF6",
+    "secondary": "#EC4899",
+    "accent_blue": "#3B82F6",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "text_dark_section": "#0F172A",
+    "glass_bg": "rgba(255, 255, 255, 0.03)",
+    "glass_border": "rgba(255, 255, 255, 0.1)"
+  },
+  "typography": {
+    "heading_font": "Outfit, sans-serif",
+    "body_font": "Manrope, sans-serif",
+    "rules": [
+      "Headings must use tight tracking (tracking-tight or tracking-tighter).",
+      "Do NOT use Inter for any text.",
+      "Use font-light or font-medium for massive headings to keep it premium.",
+      "Max H1 size: text-6xl or text-7xl with fluid typography."
+    ]
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Generous: py-24 or py-32 for sections. gap-8 to gap-12 for grids.",
+    "bento_grid": "Use Bento grid (grid-cols-12) for featured properties or categories to break monotony.",
+    "corners": "Rounded-2xl or rounded-3xl for cards, mimicking modern SaaS (Stripe/Adobe)."
+  },
+  "surface_strategies": {
+    "glassmorphism": "Crystal Variant: bg-white/5 or bg-black/40 with backdrop-blur-xl, 1px solid border-white/10. Use for Sticky Nav, Search Bar, and overlapping cards.",
+    "gradients": "Use radial ambient glows (e.g., a massive 800px blur blob of purple/pink) placed absolutely behind the hero and CTA sections. Do NOT use harsh linear gradients as the flat background.",
+    "dark_light_contrast": "Alternate between deep dark sections (Hero, Featured, Footer) and crisp light sections (How It Works, Why Choose Us) to create structural tension."
+  },
+  "components": {
+    "navbar": "Sticky, glassmorphic (backdrop-blur-md), containing Logo, 4 links, and a prominent brightly colored CTA (Pink/Purple gradient background).",
+    "hero": "Full height (min-h-[90vh]). Abstract 3D architectural background. Center aligned massive text. Floating glassmorphic property search bar overlapping the bottom.",
+    "search_bar": "Glassmorphic pill or card. Inputs for Location, Property Type, Price Range, and a primary search button.",
+    "featured_properties": "Bento grid or 3-column masonry. Image-heavy. On hover: slight scale of image, text slides up.",
+    "explore_cities": "Cards with city skyline background images. Dark overlay (bg-black/40). Text at the bottom.",
+    "light_section_how_it_works": "Crisp white background (#FFFFFF). Text is slate-900. Use 1px borders with subtle purple/pink tracing for cards.",
+    "cta_banner": "Dark base, massive glowing purple/pink/blue gradient blobs in background. Huge typography, large brightly lit button."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Cards lift slightly (-translate-y-1) and glass border brightens.",
+    "buttons": "Gradient background shifts on hover. Use scale-105 on hover.",
+    "scroll": "Smooth scrolling. Fade-up staggered entry for lists/grids."
+  },
+  "media": {
+    "hero_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/6653880a-5c47-4311-9415-be4efe64118f/images/63343901bd7c6ee4daaef85b7782f36c99c8970114f1d7c06cb856c43d2f9bd9.png",
+      "description": "Abstract 3D architectural render with purple/blue ambient glow."
+    },
+    "property_interior": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/6653880a-5c47-4311-9415-be4efe64118f/images/e131724c38b468ce17dc0b29e65513afd04b977c973b857577cf782e143c77e5.png",
+      "description": "Luxurious minimalist dark living room."
+    },
+    "featured_properties": [
+      "https://images.unsplash.com/photo-1759256243437-9c8f7238c42b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBsdXh1cnklMjBtYW5zaW9uJTIwZHVza3xlbnwwfHx8fDE3NzQ0NTk4MjJ8MA&ixlib=rb-4.1.0&q=85",
+      "https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    ],
+    "city_skylines": [
+      "https://images.pexels.com/photos/35889296/pexels-photo-35889296.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.pexels.com/photos/1043402/pexels-photo-1043402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1513563326940-e76e4641069e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxjaXR5JTIwc2t5bGluZSUyMG5pZ2h0fGVufDB8fHx8MTc3NDQ1OTgyM3ww&ixlib=rb-4.1.0&q=85"
+    ],
+    "trusted_by_logos": [
+      "https://images.unsplash.com/photo-1764344815160-0e2afc6939a0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwyfHxjb21wYW55JTIwbG9nbyUyMHdoaXRlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzQ0NTk4MjN8MA&ixlib=rb-4.1.0&q=85",
+      "https://images.pexels.com/photos/9949424/pexels-photo-9949424.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.unsplash.com/photo-1705988142466-e468bc654eeb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxjb21wYW55JTIwbG9nbyUyMHdoaXRlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzQ0NTk4MjN8MA&ixlib=rb-4.1.0&q=85"
+    ]
+  },
+  "testing": {
+    "rules": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": [
+    "Build the frontend as a single page scrolling application in React/Tailwind.",
+    "Do not build backend endpoints.",
+    "Add 'Outfit' and 'Manrope' fonts via Google Fonts.",
+    "Install lucide-react for icons.",
+    "Follow the Dark + Light contrast sections strictly. Specifically, make 'How It Works' and 'Why Choose Us' light theme (#FFFFFF) to provide a stark contrast to the dark hero and footer.",
+    "Implement the 'Adobe style' glowing gradient orbs absolutely positioned behind content, blurred heavily (blur-3xl).",
+    "Do NOT use generic placeholders like 'via.placeholder.com' - strictly map the media URLs provided here."
+  ]
+}
