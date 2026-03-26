@@ -11,9 +11,9 @@ export default function HeroSection() {
   return (
     <section
       data-testid="hero-section"
-      className="relative bg-white pt-24 pb-8 px-4 sm:px-6 lg:px-8"
+      className="relative bg-white pt-24 pb-8 px-4"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto">
         {/* Hero Image Container with Rounded Corners */}
         <div className="relative rounded-3xl overflow-hidden min-h-[520px] sm:min-h-[580px] lg:min-h-[620px] flex flex-col items-center justify-center">
           {/* Background Image */}
