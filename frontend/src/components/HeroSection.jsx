@@ -3,24 +3,24 @@ import { Button } from "../components/ui/button";
 import { Search, SlidersHorizontal, MapPin } from "lucide-react";
 
 const tags = ["property", "investment", "forsale", "dreamhome", "househunting", "realestate"];
+const quickSearchOptions = [
+  "Mumbai",
+  "Delhi NCR",
+  "Bangalore",
+  "Hyderabad",
+  "Pune",
+  "Chennai",
+  "Kolkata",
+  "Luxury Homes",
+  "Affordable Apartments",
+  "New Launches",
+  "Resale Ready",
+];
 
 export default function HeroSection() {
   const [location, setLocation] = useState("");
   const [activeTab, setActiveTab] = useState("residential");
   const [focused, setFocused] = useState(false);
-  const quickSearchOptions = [
-    "Mumbai",
-    "Delhi NCR",
-    "Bangalore",
-    "Hyderabad",
-    "Pune",
-    "Chennai",
-    "Kolkata",
-    "Luxury Homes",
-    "Affordable Apartments",
-    "New Launches",
-    "Resale Ready",
-  ];
   const filteredOptions = useMemo(() => {
     if (!location.trim()) return [];
     const query = location.trim().toLowerCase();
