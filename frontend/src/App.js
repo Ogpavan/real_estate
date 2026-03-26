@@ -40,7 +40,6 @@ function App() {
       <Navbar />
       <main>
         <HeroSection />
-        <StatsSection />
         <div className="reveal-section"><PropertyCategories /></div>
         <div className="reveal-section"><FeaturedProperties /></div>
         <div className="reveal-section"><ExploreCities /></div>
