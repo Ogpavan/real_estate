@@ -11,44 +11,70 @@ export default function HeroSection() {
   return (
     <section
       data-testid="hero-section"
-      className="relative min-h-[90vh] flex flex-col items-center justify-center bg-white pt-20"
+      className="relative bg-white pt-20 overflow-hidden"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center pt-16 pb-16">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 bg-[#F1F5F9] rounded-full px-5 py-2 mb-8 animate-fade-in-up border border-[#E2E8F0]">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-sm font-medium text-[#475569]">
-            Trusted by 10,000+ property seekers across India
-          </span>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-12 lg:pt-20 pb-0">
+        {/* Two-column: Text + Image */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          {/* Left: Text content */}
+          <div className="text-left">
+            <div className="inline-flex items-center gap-2 bg-[#F1F5F9] rounded-full px-5 py-2 mb-8 animate-fade-in-up border border-[#E2E8F0]">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-sm font-medium text-[#475569]">
+                Trusted by 10,000+ property seekers
+              </span>
+            </div>
+
+            <h1
+              data-testid="hero-headline"
+              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-light tracking-tighter text-[#0F172A] mb-6 animate-fade-in-up stagger-1 font-['Outfit']"
+            >
+              Find Your
+              <br />
+              Perfect
+              <br />
+              <span className="font-semibold text-[#0F172A]">Property</span>
+            </h1>
+
+            <p
+              data-testid="hero-subtext"
+              className="text-base sm:text-lg text-[#64748B] max-w-md mb-8 animate-fade-in-up stagger-2 font-['Manrope']"
+            >
+              Buy, sell, and rent with verified listings. Discover premium properties
+              handpicked for you across 500+ cities in India.
+            </p>
+          </div>
+
+          {/* Right: Hero Image */}
+          <div className="relative animate-fade-in-up stagger-2">
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-black/10">
+              <img
+                data-testid="hero-image"
+                src="https://images.pexels.com/photos/6010278/pexels-photo-6010278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+                alt="Modern luxury villa"
+                className="w-full h-[350px] lg:h-[480px] object-cover"
+              />
+            </div>
+            {/* Floating stat card */}
+            <div className="absolute -bottom-6 -left-4 lg:-left-8 bg-white rounded-2xl p-4 shadow-xl shadow-black/8 border border-[#E2E8F0] animate-float">
+              <p className="text-2xl font-bold text-[#0F172A] font-['Outfit']">1M+</p>
+              <p className="text-xs text-[#64748B] font-['Manrope']">Properties Listed</p>
+            </div>
+            {/* Floating verified card */}
+            <div className="absolute -top-4 -right-4 lg:-right-6 bg-white rounded-2xl p-4 shadow-xl shadow-black/8 border border-[#E2E8F0] animate-float" style={{ animationDelay: "1s" }}>
+              <p className="text-2xl font-bold text-[#0F172A] font-['Outfit']">500+</p>
+              <p className="text-xs text-[#64748B] font-['Manrope']">Cities Covered</p>
+            </div>
+          </div>
         </div>
 
-        {/* Headline */}
-        <h1
-          data-testid="hero-headline"
-          className="text-4xl sm:text-5xl lg:text-7xl font-light tracking-tighter text-[#0F172A] mb-6 animate-fade-in-up stagger-1 font-['Outfit']"
-        >
-          Find Your Perfect
-          <br />
-          <span className="font-semibold text-[#0F172A]">Property in India</span>
-        </h1>
-
-        {/* Subtext */}
-        <p
-          data-testid="hero-subtext"
-          className="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto mb-10 animate-fade-in-up stagger-2 font-['Manrope']"
-        >
-          Buy, sell, and rent with verified listings. Discover premium properties
-          handpicked for you across 500+ cities.
-        </p>
-
-        {/* Search Bar - Prominent */}
+        {/* Search Bar - Full width below */}
         <div
           data-testid="hero-search-bar"
-          className="max-w-5xl mx-auto mt-4 animate-fade-in-up stagger-3"
+          className="max-w-5xl mx-auto mt-16 mb-16 animate-fade-in-up stagger-3"
         >
           <div className="bg-white rounded-3xl p-3 border-2 border-[#0F172A]/10 shadow-2xl shadow-black/10">
             <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-4 lg:gap-0">
-              {/* Location */}
               <div className="flex items-center gap-3 px-5 py-3 lg:flex-1 lg:border-r-2 lg:border-[#F1F5F9]">
                 <MapPin className="w-6 h-6 text-[#8B5CF6] shrink-0" />
                 <div className="flex-1">
@@ -64,7 +90,6 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              {/* Property Type */}
               <div className="lg:flex-1 lg:border-r-2 lg:border-[#F1F5F9] px-3">
                 <p className="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold font-['Manrope'] mb-0.5 px-2 hidden lg:block">Property Type</p>
                 <Select>
@@ -83,7 +108,6 @@ export default function HeroSection() {
                 </Select>
               </div>
 
-              {/* Budget */}
               <div className="lg:flex-1 px-3">
                 <p className="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold font-['Manrope'] mb-0.5 px-2 hidden lg:block">Budget</p>
                 <Select>
@@ -103,10 +127,9 @@ export default function HeroSection() {
                 </Select>
               </div>
 
-              {/* Search Button */}
               <Button
                 data-testid="search-submit-btn"
-                className="bg-[#0F172A] text-white hover:bg-[#1E293B] rounded-2xl lg:rounded-2xl h-14 px-10 text-base font-semibold shrink-0 border-0 transition-all duration-200 hover:scale-[1.03] shadow-lg shadow-[#0F172A]/20"
+                className="bg-[#0F172A] text-white hover:bg-[#1E293B] rounded-2xl h-14 px-10 text-base font-semibold shrink-0 border-0 transition-all duration-200 hover:scale-[1.03] shadow-lg shadow-[#0F172A]/20"
               >
                 <Search className="w-5 h-5 mr-2" />
                 Search Properties
