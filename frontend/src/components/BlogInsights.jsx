@@ -8,41 +8,29 @@ const blogs = [
 
 export default function BlogInsights() {
   return (
-    <section data-testid="blog-section" id="blog" className="relative bg-[#F8FAFC] py-24 lg:py-32">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-16 gap-4">
+    <section data-testid="blog-section" id="blog" className="relative bg-[#F8FAFC] py-20 sm:py-24 lg:py-32 px-4">
+      <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12 sm:mb-16 gap-4 reveal">
           <div>
             <span className="text-sm font-semibold text-[#3B82F6] tracking-widest uppercase font-['Manrope'] mb-3 block">Knowledge Hub</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tighter text-[#0F172A] font-['Outfit']">Insights & Guides</h2>
+            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-semibold tracking-tighter text-[#0F172A] font-['Outfit']">Insights & Guides</h2>
           </div>
-          <button data-testid="view-all-blogs-btn" className="text-sm font-medium text-[#8B5CF6] hover:text-[#7C3AED] transition-colors font-['Manrope'] shrink-0">
-            View All Articles &rarr;
-          </button>
+          <button data-testid="view-all-blogs-btn" className="text-sm font-medium text-[#8B5CF6] hover:text-[#7C3AED] transition-all duration-200 font-['Manrope'] shrink-0 hover:translate-x-1">View All Articles &rarr;</button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 reveal-stagger">
           {blogs.map((blog, i) => (
-            <div
-              key={i}
-              data-testid={`blog-card-${i}`}
-              className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 cursor-pointer"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <img src={blog.image} alt={blog.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-full text-white" style={{ background: blog.color }}>
-                  {blog.category}
-                </span>
+            <div key={i} data-testid={`blog-card-${i}`} className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden hover-lift cursor-pointer">
+              <div className="relative h-40 sm:h-48 overflow-hidden">
+                <img src={blog.image} alt={blog.title} className="w-full h-full object-cover img-zoom" />
+                <span className="absolute top-4 left-4 text-[10px] sm:text-xs font-semibold px-3 py-1 rounded-full text-white transition-transform duration-300 group-hover:scale-105" style={{ background: blog.color }}>{blog.category}</span>
               </div>
-              <div className="p-6">
-                <h3 className="text-base font-semibold text-[#0F172A] mb-2 font-['Outfit'] leading-tight group-hover:text-[#8B5CF6] transition-colors">
-                  {blog.title}
-                </h3>
-                <p className="text-sm text-[#64748B] mb-4 font-['Manrope'] leading-relaxed line-clamp-2">{blog.excerpt}</p>
+              <div className="p-5 sm:p-6">
+                <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] mb-2 font-['Outfit'] leading-tight group-hover:text-[#8B5CF6] transition-colors duration-300">{blog.title}</h3>
+                <p className="text-xs sm:text-sm text-[#64748B] mb-4 font-['Manrope'] leading-relaxed line-clamp-2">{blog.excerpt}</p>
                 <div className="flex items-center justify-between pt-4 border-t border-[#F1F5F9]">
-                  <div className="flex items-center gap-1.5 text-xs text-[#94A3B8] font-['Manrope']">
-                    <Clock className="w-3.5 h-3.5" /> {blog.readTime}
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#8B5CF6] transition-colors" />
+                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-[#94A3B8] font-['Manrope']"><Clock className="w-3 sm:w-3.5 h-3 sm:h-3.5" /> {blog.readTime}</div>
+                  <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#8B5CF6] group-hover:translate-x-1 transition-all duration-300" />
                 </div>
               </div>
             </div>

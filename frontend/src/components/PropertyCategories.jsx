@@ -8,37 +8,36 @@ const categories = [
 
 export default function PropertyCategories() {
   return (
-    <section data-testid="categories-section" id="categories" className="relative bg-white py-24 lg:py-32">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
+    <section data-testid="categories-section" id="categories" className="relative bg-white py-20 sm:py-24 lg:py-32 px-4">
+      <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="text-center mb-12 sm:mb-16 reveal">
           <span className="text-sm font-semibold text-[#8B5CF6] tracking-widest uppercase font-['Manrope'] mb-3 block">
             Browse Categories
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tighter text-[#0F172A] font-['Outfit']">
+          <h2 className="text-2xl sm:text-3xl lg:text-5xl font-semibold tracking-tighter text-[#0F172A] font-['Outfit']">
             Explore Property Types
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-6 reveal-stagger">
           {categories.map((cat, i) => (
             <button
               key={cat.label}
               data-testid={`category-card-${i}`}
-              className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5 hover:border-[#CBD5E1] cursor-pointer"
+              className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden text-left hover-lift cursor-pointer"
             >
-              <div className="relative h-36 overflow-hidden">
+              <div className="relative h-28 sm:h-36 overflow-hidden">
                 <img
                   src={cat.image}
                   alt={cat.label}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-full object-cover img-zoom"
                 />
-                <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors" />
               </div>
-              <div className="p-4 text-center">
-                <h3 className="text-sm lg:text-base font-semibold text-[#0F172A] mb-0.5 font-['Outfit']">
+              <div className="p-3 sm:p-4 text-center">
+                <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-[#0F172A] mb-0.5 font-['Outfit']">
                   {cat.label}
                 </h3>
-                <p className="text-xs text-[#94A3B8] font-['Manrope'] hidden sm:block">
+                <p className="text-[10px] sm:text-xs text-[#94A3B8] font-['Manrope'] hidden sm:block">
                   {cat.desc}
                 </p>
               </div>

@@ -1,8 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import "@/App.css";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import StatsSection from "@/components/StatsSection";
 import PropertyCategories from "@/components/PropertyCategories";
 import FeaturedProperties from "@/components/FeaturedProperties";
 import ExploreCities from "@/components/ExploreCities";
@@ -15,8 +14,6 @@ import CTABanner from "@/components/CTABanner";
 import Footer from "@/components/Footer";
 
 function App() {
-  const sectionsRef = useRef([]);
-
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -26,13 +23,15 @@ function App() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
     );
 
-    const sections = document.querySelectorAll(".reveal-section");
-    sections.forEach((section) => observer.observe(section));
+    const revealElements = document.querySelectorAll(
+      ".reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-stagger"
+    );
+    revealElements.forEach((el) => observer.observe(el));
 
-    return () => sections.forEach((section) => observer.unobserve(section));
+    return () => revealElements.forEach((el) => observer.unobserve(el));
   }, []);
 
   return (
@@ -40,17 +39,17 @@ function App() {
       <Navbar />
       <main>
         <HeroSection />
-        <div className="reveal-section"><PropertyCategories /></div>
-        <div className="reveal-section"><FeaturedProperties /></div>
-        <div className="reveal-section"><ExploreCities /></div>
-        <div className="reveal-section"><WhyChooseUs /></div>
-        <div className="reveal-section"><HowItWorks /></div>
-        <div className="reveal-section"><NewProjects /></div>
-        <div className="reveal-section"><Testimonials /></div>
-        <div className="reveal-section"><BlogInsights /></div>
+        <PropertyCategories />
+        <FeaturedProperties />
+        <ExploreCities />
+        <WhyChooseUs />
+        <HowItWorks />
+        <NewProjects />
+        <Testimonials />
+        <BlogInsights />
         <CTABanner />
-        <Footer />
       </main>
+      <Footer />
     </div>
   );
 }

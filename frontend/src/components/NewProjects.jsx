@@ -17,43 +17,35 @@ const statusColor = {
 
 export default function NewProjects() {
   return (
-    <section data-testid="new-projects-section" id="projects" className="relative bg-[#F8FAFC] py-24 lg:py-32">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-16 gap-4">
+    <section data-testid="new-projects-section" id="projects" className="relative bg-[#F8FAFC] py-20 sm:py-24 lg:py-32 px-4">
+      <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12 sm:mb-16 gap-4 reveal">
           <div>
             <span className="text-sm font-semibold text-[#F59E0B] tracking-widest uppercase font-['Manrope'] mb-3 block">Top Developers</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tighter text-[#0F172A] font-['Outfit']">New Projects</h2>
+            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-semibold tracking-tighter text-[#0F172A] font-['Outfit']">New Projects</h2>
           </div>
-          <button data-testid="view-all-projects-btn" className="text-sm font-medium text-[#8B5CF6] hover:text-[#7C3AED] transition-colors font-['Manrope'] shrink-0">
-            View All Projects &rarr;
-          </button>
+          <button data-testid="view-all-projects-btn" className="text-sm font-medium text-[#8B5CF6] hover:text-[#7C3AED] transition-all duration-200 font-['Manrope'] shrink-0 hover:translate-x-1">View All Projects &rarr;</button>
         </div>
 
-        <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-6 px-6">
+        <div className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 reveal-scale">
           {projects.map((proj, i) => (
-            <div
-              key={i}
-              data-testid={`project-card-${i}`}
-              className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden min-w-[300px] sm:min-w-[340px] snap-start transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 cursor-pointer shrink-0"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <img src={proj.image} alt={proj.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+            <div key={i} data-testid={`project-card-${i}`} className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden min-w-[260px] sm:min-w-[320px] snap-start hover-lift cursor-pointer shrink-0">
+              <div className="relative h-40 sm:h-48 overflow-hidden">
+                <img src={proj.image} alt={proj.name} className="w-full h-full object-cover img-zoom" />
                 <div className="absolute inset-0 bg-black/10" />
-                <Badge className={`absolute top-4 left-4 text-xs ${statusColor[proj.status]}`}>{proj.status}</Badge>
+                <Badge className={`absolute top-4 left-4 text-[10px] sm:text-xs ${statusColor[proj.status]}`}>{proj.status}</Badge>
               </div>
-              <div className="p-5">
-                <p className="text-xs text-[#8B5CF6] font-semibold font-['Manrope'] mb-1">{proj.builder}</p>
-                <h3 className="text-base font-semibold text-[#0F172A] font-['Outfit'] mb-2">{proj.name}</h3>
-                <div className="flex items-center gap-1.5 text-[#94A3B8] text-xs mb-3 font-['Manrope']">
-                  <MapPin className="w-3 h-3" /> {proj.location}
-                </div>
+              <div className="p-4 sm:p-5">
+                <p className="text-[10px] sm:text-xs text-[#8B5CF6] font-semibold font-['Manrope'] mb-1">{proj.builder}</p>
+                <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] font-['Outfit'] mb-2">{proj.name}</h3>
+                <div className="flex items-center gap-1.5 text-[#94A3B8] text-[10px] sm:text-xs mb-3 font-['Manrope']"><MapPin className="w-3 h-3" /> {proj.location}</div>
                 <div className="flex items-center justify-between pt-3 border-t border-[#F1F5F9]">
                   <div>
-                    <p className="text-xs text-[#94A3B8] font-['Manrope']">{proj.type}</p>
-                    <p className="text-sm font-bold text-[#0F172A] font-['Outfit']">{proj.price}</p>
+                    <p className="text-[10px] sm:text-xs text-[#94A3B8] font-['Manrope']">{proj.type}</p>
+                    <p className="text-xs sm:text-sm font-bold text-[#0F172A] font-['Outfit']">{proj.price}</p>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-[#F1F5F9] flex items-center justify-center group-hover:bg-[#8B5CF6]/10 transition-colors">
-                    <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#8B5CF6]" />
+                  <div className="w-8 h-8 rounded-full bg-[#F1F5F9] flex items-center justify-center group-hover:bg-[#8B5CF6]/10 transition-all duration-300 group-hover:scale-110">
+                    <ArrowRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#8B5CF6] transition-colors" />
                   </div>
                 </div>
               </div>
