@@ -41,22 +41,8 @@ export default function HeroSection() {
           handpicked for you across 500+ cities.
         </p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-16 animate-fade-in-up stagger-3">
-          <Button
-            data-testid="hero-explore-btn"
-            className="bg-[#0F172A] text-white hover:bg-[#1E293B] rounded-full px-8 py-6 text-base font-semibold h-12 border-0 transition-all duration-200 hover:scale-105"
-          >
-            Explore Properties
-          </Button>
-          <Button
-            data-testid="hero-post-btn"
-            variant="outline"
-            className="rounded-full px-8 py-6 text-base font-semibold h-12 border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] hover:border-[#CBD5E1] bg-white"
-          >
-            Post Property
-          </Button>
-        </div>
+        {/* Spacer */}
+        <div className="mb-16 animate-fade-in-up stagger-3" />
 
         {/* Search Bar */}
         <div
