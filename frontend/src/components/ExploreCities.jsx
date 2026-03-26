@@ -1,11 +1,13 @@
 import { ArrowRight } from "lucide-react";
 
 const cities = [
-  { name: "Delhi NCR", properties: "12,500+", image: "https://images.pexels.com/photos/35889296/pexels-photo-35889296.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { name: "Mumbai", properties: "18,200+", image: "https://images.pexels.com/photos/1043402/pexels-photo-1043402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { name: "Bangalore", properties: "15,800+", image: "https://images.unsplash.com/photo-1513563326940-e76e4641069e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxjaXR5JTIwc2t5bGluZSUyMG5pZ2h0fGVufDB8fHx8MTc3NDQ1OTgyM3ww&ixlib=rb-4.1.0&q=85" },
-  { name: "Hyderabad", properties: "9,300+", image: "https://images.pexels.com/photos/35889296/pexels-photo-35889296.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { name: "Pune", properties: "7,800+", image: "https://images.pexels.com/photos/1043402/pexels-photo-1043402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
+  { name: "Delhi NCR", properties: "12,500+", image: "/homepage-images/city-delhi-ncr.webp" },
+  { name: "Mumbai", properties: "18,200+", image: "/homepage-images/city-mumbai.webp" },
+  { name: "Bangalore", properties: "15,800+", image: "/homepage-images/city-skyline-night.webp" },
+  { name: "Hyderabad", properties: "9,300+", image: "/homepage-images/city-delhi-ncr.webp" },
+  { name: "Pune", properties: "7,800+", image: "/homepage-images/city-mumbai.webp" },
+  { name: "Chennai", properties: "6,400+", image: "/homepage-images/city-skyline-night.webp" },
+  { name: "Kolkata", properties: "5,900+", image: "/homepage-images/city-delhi-ncr.webp" },
 ];
 
 export default function ExploreCities() {
@@ -26,7 +28,7 @@ export default function ExploreCities() {
                 i === 0 ? "col-span-2 row-span-2 h-[280px] sm:h-[320px] lg:h-[400px]" : "h-[140px] sm:h-[160px] lg:h-[190px]"
               } cursor-pointer hover-lift`}
             >
-              <img src={city.image} alt={city.name} className="w-full h-full object-cover img-zoom" />
+              <img src={city.image} alt={city.name} loading="lazy" decoding="async" className="w-full h-full object-cover img-zoom" />
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors duration-500" />
               <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4">
                 <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-white font-['Outfit'] mb-0.5">{city.name}</h3>
@@ -42,3 +44,4 @@ export default function ExploreCities() {
     </section>
   );
 }
+

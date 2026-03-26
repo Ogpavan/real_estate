@@ -2,12 +2,12 @@ import { Badge } from "../components/ui/badge";
 import { MapPin, Bed, Bath, Maximize, Heart } from "lucide-react";
 
 const properties = [
-  { image: "https://images.unsplash.com/photo-1759256243437-9c8f7238c42b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBsdXh1cnklMjBtYW5zaW9uJTIwZHVza3xlbnwwfHx8fDE3NzQ0NTk4MjJ8MA&ixlib=rb-4.1.0&q=85", title: "Luxury Villa in Whitefield", price: "2.5 Cr", location: "Bangalore", beds: 4, baths: 3, area: "3,500 sq.ft", verified: true, tag: "Premium" },
-  { image: "https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", title: "Sea-View Apartment in Bandra", price: "4.2 Cr", location: "Mumbai", beds: 3, baths: 2, area: "2,200 sq.ft", verified: true, tag: "Featured" },
-  { image: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", title: "Modern Penthouse in DLF Phase V", price: "3.8 Cr", location: "Gurgaon", beds: 5, baths: 4, area: "4,800 sq.ft", verified: true, tag: "New" },
-  { image: "https://static.prod-images.emergentagent.com/jobs/6653880a-5c47-4311-9415-be4efe64118f/images/e131724c38b468ce17dc0b29e65513afd04b977c973b857577cf782e143c77e5.png", title: "Designer Flat in Jubilee Hills", price: "1.8 Cr", location: "Hyderabad", beds: 3, baths: 2, area: "2,000 sq.ft", verified: true, tag: "Trending" },
-  { image: "https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", title: "Garden Villa in Koregaon Park", price: "1.2 Cr", location: "Pune", beds: 3, baths: 2, area: "2,800 sq.ft", verified: false, tag: "Hot Deal" },
-  { image: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", title: "Smart Home in Sector 150", price: "85 Lakh", location: "Noida", beds: 2, baths: 2, area: "1,400 sq.ft", verified: true, tag: "New Launch" },
+  { image: "/homepage-images/luxury-mansion-dusk.webp", title: "Luxury Villa in Whitefield", price: "2.5 Cr", location: "Bangalore", beds: 4, baths: 3, area: "3,500 sq.ft", verified: true, tag: "Premium" },
+  { image: "/homepage-images/pexels-property-32870.webp", title: "Sea-View Apartment in Bandra", price: "4.2 Cr", location: "Mumbai", beds: 3, baths: 2, area: "2,200 sq.ft", verified: true, tag: "Featured" },
+  { image: "/homepage-images/pexels-property-258154.webp", title: "Modern Penthouse in DLF Phase V", price: "3.8 Cr", location: "Gurgaon", beds: 5, baths: 4, area: "4,800 sq.ft", verified: true, tag: "New" },
+  { image: "/homepage-images/emergent-cityscape.webp", title: "Designer Flat in Jubilee Hills", price: "1.8 Cr", location: "Hyderabad", beds: 3, baths: 2, area: "2,000 sq.ft", verified: true, tag: "Trending" },
+  { image: "/homepage-images/pexels-property-32870.webp", title: "Garden Villa in Koregaon Park", price: "1.2 Cr", location: "Pune", beds: 3, baths: 2, area: "2,800 sq.ft", verified: false, tag: "Hot Deal" },
+  { image: "/homepage-images/pexels-property-258154.webp", title: "Smart Home in Sector 150", price: "85 Lakh", location: "Noida", beds: 2, baths: 2, area: "1,400 sq.ft", verified: true, tag: "New Launch" },
 ];
 
 const tagColors = {
@@ -33,7 +33,7 @@ export default function FeaturedProperties() {
           {properties.map((prop, i) => (
             <div key={i} data-testid={`property-card-${i}`} className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden hover-lift cursor-pointer">
               <div className="relative h-48 sm:h-56 overflow-hidden">
-                <img src={prop.image} alt={prop.title} className="w-full h-full object-cover img-zoom" />
+                <img src={prop.image} alt={prop.title} loading="lazy" decoding="async" className="w-full h-full object-cover img-zoom" />
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-300" />
                 <span className={`absolute top-4 left-4 text-xs font-semibold text-white px-3 py-1 rounded-full ${tagColors[prop.tag]} transition-transform duration-300 group-hover:scale-105`}>{prop.tag}</span>
                 <button data-testid={`property-fav-${i}`} className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-[#94A3B8] hover:text-[#EC4899] hover:scale-110 transition-all duration-300">
@@ -64,3 +64,4 @@ export default function FeaturedProperties() {
     </section>
   );
 }
+

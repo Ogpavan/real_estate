@@ -1,9 +1,9 @@
 import { Clock, ArrowRight } from "lucide-react";
 
 const blogs = [
-  { category: "Investment", title: "Top 5 Cities for Real Estate Investment in 2025", excerpt: "Discover the most promising real estate markets in India with high appreciation potential.", readTime: "5 min read", image: "https://images.pexels.com/photos/1043402/pexels-photo-1043402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", color: "#8B5CF6" },
-  { category: "Buying Guide", title: "First-Time Home Buyer? Here's Your Complete Checklist", excerpt: "Everything you need to know before purchasing your first property — from loans to legal docs.", readTime: "8 min read", image: "https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", color: "#EC4899" },
-  { category: "Market Trends", title: "How AI is Transforming the Indian Real Estate Market", excerpt: "From virtual tours to predictive pricing — AI is reshaping how Indians buy and sell property.", readTime: "6 min read", image: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940", color: "#3B82F6" },
+  { category: "Investment", title: "Top 5 Cities for Real Estate Investment in 2025", excerpt: "Discover the most promising real estate markets in India with high appreciation potential.", readTime: "5 min read", image: "/homepage-images/city-mumbai.webp", color: "#8B5CF6" },
+  { category: "Buying Guide", title: "First-Time Home Buyer? Here's Your Complete Checklist", excerpt: "Everything you need to know before purchasing your first property — from loans to legal docs.", readTime: "8 min read", image: "/homepage-images/pexels-property-32870.webp", color: "#EC4899" },
+  { category: "Market Trends", title: "How AI is Transforming the Indian Real Estate Market", excerpt: "From virtual tours to predictive pricing — AI is reshaping how Indians buy and sell property.", readTime: "6 min read", image: "/homepage-images/pexels-property-258154.webp", color: "#3B82F6" },
 ];
 
 export default function BlogInsights() {
@@ -22,7 +22,7 @@ export default function BlogInsights() {
           {blogs.map((blog, i) => (
             <div key={i} data-testid={`blog-card-${i}`} className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden hover-lift cursor-pointer">
               <div className="relative h-40 sm:h-48 overflow-hidden">
-                <img src={blog.image} alt={blog.title} className="w-full h-full object-cover img-zoom" />
+                <img src={blog.image} alt={blog.title} loading="lazy" decoding="async" className="w-full h-full object-cover img-zoom" />
                 <span className="absolute top-4 left-4 text-[10px] sm:text-xs font-semibold px-3 py-1 rounded-full text-white transition-transform duration-300 group-hover:scale-105" style={{ background: blog.color }}>{blog.category}</span>
               </div>
               <div className="p-5 sm:p-6">
@@ -40,3 +40,4 @@ export default function BlogInsights() {
     </section>
   );
 }
+

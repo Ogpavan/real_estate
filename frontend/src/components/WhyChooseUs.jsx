@@ -1,8 +1,8 @@
 const features = [
-  { title: "Verified Listings", description: "Every property is personally verified by our team to ensure authenticity and quality.", image: "https://images.unsplash.com/photo-1716037991590-c975184b37df?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxwcm9wZXJ0eSUyMGluc3BlY3Rpb24lMjB2ZXJpZmllZCUyMGRvY3VtZW50JTIwY2hlY2tsaXN0fGVufDB8fHx8MTc3NDUxODM3OHww&ixlib=rb-4.1.0&q=85" },
-  { title: "Zero Brokerage", description: "Connect directly with owners. Save lakhs on brokerage with our direct listing model.", image: "https://images.pexels.com/photos/7579199/pexels-photo-7579199.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { title: "AI Recommendations", description: "Smart algorithms analyze your preferences to suggest the perfect properties for you.", image: "https://images.unsplash.com/photo-1696861273647-92dfe8bb697c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwyfHxoYW5kc2hha2UlMjBkZWFsJTIwa2V5cyUyMHNhdmluZ3MlMjBtb25leSUyMHNtYXJ0JTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3NzQ1MTgzODV8MA&ixlib=rb-4.1.0&q=85" },
-  { title: "Secure Transactions", description: "Bank-grade encryption and escrow services protect every rupee of your investment.", image: "https://images.pexels.com/photos/7736029/pexels-photo-7736029.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
+  { title: "Verified Listings", description: "Every property is personally verified by our team to ensure authenticity and quality.", image: "/homepage-images/property-inspection-checklist.webp" },
+  { title: "Zero Brokerage", description: "Connect directly with owners. Save lakhs on brokerage with our direct listing model.", image: "/homepage-images/zero-brokerage.webp" },
+  { title: "AI Recommendations", description: "Smart algorithms analyze your preferences to suggest the perfect properties for you.", image: "/homepage-images/ai-recommendations.webp" },
+  { title: "Secure Transactions", description: "Bank-grade encryption and escrow services protect every rupee of your investment.", image: "/homepage-images/secure-transaction.webp" },
 ];
 
 export default function WhyChooseUs() {
@@ -19,7 +19,7 @@ export default function WhyChooseUs() {
           {features.map((feat, i) => (
             <div key={feat.title} data-testid={`trust-feature-${i}`} className="group rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden hover-lift">
               <div className="h-36 sm:h-44 overflow-hidden">
-                <img src={feat.image} alt={feat.title} className="w-full h-full object-cover img-zoom" />
+                <img src={feat.image} alt={feat.title} loading="lazy" decoding="async" className="w-full h-full object-cover img-zoom" />
               </div>
               <div className="p-5 sm:p-6">
                 <h3 className="text-base sm:text-lg font-semibold text-[#0F172A] mb-2 font-['Outfit']">{feat.title}</h3>
@@ -32,3 +32,4 @@ export default function WhyChooseUs() {
     </section>
   );
 }
+

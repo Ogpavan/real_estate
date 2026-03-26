@@ -32,13 +32,8 @@ export default function Navbar() {
     >
       <div className="mx-auto px-4">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <a href="#" data-testid="navbar-logo" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-[#0F172A] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-              <Building2 className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-xl font-bold tracking-tight text-[#0F172A] font-['Outfit']">
-              Premium<span className="text-[#8B5CF6]">.</span>
-            </span>
+          <a href="#" data-testid="navbar-logo" className="text-xl font-['Outfit'] font-bold tracking-[0.25em] text-[#0F172A]">
+            91Bigha.com
           </a>
 
           <div className="hidden lg:flex items-center gap-10">

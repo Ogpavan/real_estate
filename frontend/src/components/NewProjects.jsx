@@ -2,10 +2,10 @@ import { Badge } from "../components/ui/badge";
 import { MapPin, ArrowRight } from "lucide-react";
 
 const projects = [
-  { name: "Godrej Horizon", builder: "Godrej Properties", location: "Airoli, Mumbai", type: "2, 3, 4 BHK", price: "1.2 Cr onwards", status: "Under Construction", image: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { name: "Prestige Lakeside Habitat", builder: "Prestige Group", location: "Whitefield, Bangalore", type: "2, 3 BHK", price: "95 Lakh onwards", status: "Ready to Move", image: "https://images.unsplash.com/photo-1759256243437-9c8f7238c42b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBsdXh1cnklMjBtYW5zaW9uJTIwZHVza3xlbnwwfHx8fDE3NzQ0NTk4MjJ8MA&ixlib=rb-4.1.0&q=85" },
-  { name: "DLF The Camellias", builder: "DLF Limited", location: "Golf Course Road, Gurgaon", type: "4, 5 BHK", price: "7.5 Cr onwards", status: "Nearing Possession", image: "https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { name: "Brigade Utopia", builder: "Brigade Group", location: "Varthur, Bangalore", type: "2, 3 BHK", price: "78 Lakh onwards", status: "New Launch", image: "https://static.prod-images.emergentagent.com/jobs/6653880a-5c47-4311-9415-be4efe64118f/images/e131724c38b468ce17dc0b29e65513afd04b977c973b857577cf782e143c77e5.png" },
+  { name: "Godrej Horizon", builder: "Godrej Properties", location: "Airoli, Mumbai", type: "2, 3, 4 BHK", price: "1.2 Cr onwards", status: "Under Construction", image: "/homepage-images/pexels-property-258154.webp" },
+  { name: "Prestige Lakeside Habitat", builder: "Prestige Group", location: "Whitefield, Bangalore", type: "2, 3 BHK", price: "95 Lakh onwards", status: "Ready to Move", image: "/homepage-images/luxury-mansion-dusk.webp" },
+  { name: "DLF The Camellias", builder: "DLF Limited", location: "Golf Course Road, Gurgaon", type: "4, 5 BHK", price: "7.5 Cr onwards", status: "Nearing Possession", image: "/homepage-images/pexels-property-32870.webp" },
+  { name: "Brigade Utopia", builder: "Brigade Group", location: "Varthur, Bangalore", type: "2, 3 BHK", price: "78 Lakh onwards", status: "New Launch", image: "/homepage-images/emergent-cityscape.webp" },
 ];
 
 const statusColor = {
@@ -31,7 +31,7 @@ export default function NewProjects() {
           {projects.map((proj, i) => (
             <div key={i} data-testid={`project-card-${i}`} className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden min-w-[260px] sm:min-w-[320px] snap-start hover-lift cursor-pointer shrink-0">
               <div className="relative h-40 sm:h-48 overflow-hidden">
-                <img src={proj.image} alt={proj.name} className="w-full h-full object-cover img-zoom" />
+                <img src={proj.image} alt={proj.name} loading="lazy" decoding="async" className="w-full h-full object-cover img-zoom" />
                 <div className="absolute inset-0 bg-black/10" />
                 <Badge className={`absolute top-4 left-4 text-[10px] sm:text-xs ${statusColor[proj.status]}`}>{proj.status}</Badge>
               </div>
@@ -56,3 +56,4 @@ export default function NewProjects() {
     </section>
   );
 }
+
