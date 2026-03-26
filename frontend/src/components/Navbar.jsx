@@ -28,7 +28,7 @@ export default function Navbar() {
           : "bg-white"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="mx-auto px-4">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <a href="#" data-testid="navbar-logo" className="flex items-center gap-2.5 group">
             <div className="w-9 h-9 rounded-xl bg-[#0F172A] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
